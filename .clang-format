@@ -1,0 +1,20 @@
+BasedOnStyle: LLVM
+
+# 缩进宽度
+IndentWidth: 4
+
+# 排序头文件
+SortIncludes: false
+
+# case 标签会相对于 switch 语句另外缩进
+IndentCaseLabels: true
+
+# 每行不超过 120 个字符
+ColumnLimit: 120
+
+# 大括号换行方式
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterFunction: true  # 函数后换行（左括号单独一行）
+  AfterClass: false    # 类后不换行（左括号紧跟类名）
+  AfterControlStatement: false  # 控制语句（if/for等）后不换行
