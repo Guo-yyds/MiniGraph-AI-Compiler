@@ -11,5 +11,6 @@ struct PassResult {
 
 PassResult run_dce(Graph &g);
 PassResult run_fuse_matmul_addbias(Graph &g);
+PassResult run_fuse_matmul_addbias_relu(Graph &g);
 
 } // namespace mg

@@ -103,4 +103,41 @@ PassResult run_fuse_matmul_addbias(Graph &g)
     return r;
 }
 
+PassResult run_fuse_matmul_addbias_relu(Graph &g)
+{
+    PassResult r;
+
+    // pattern: Relu(AddBias(MatMul(A,B), bias))
+    // 替换为 FusedMatMulAddBiasRelu(A,B,bias)
+    for (auto &up : g.nodes) {
+        Node *relu = up.get();
+        if (relu->op != OpType::Relu)
+            continue;
+        if (relu->inputs.size() != 1)
+            continue;
+
+        Node *fused = relu->inputs[0];
+        if (!fused || fused->op != OpType::FusedMatMulAddBias)
+            continue;
+        if (fused->inputs.size() != 3)
+            continue;
+
+        if (fused->users.size() != 1)
+            continue;
+
+        Node *a = fused->inputs[0];
+        Node *b = fused->inputs[1];
+        Node *bias = fused->inputs[2];
+
+        relu->op = OpType::FusedMatMulAddBiasRelu;
+        relu->inputs = {a, b, bias};
+        r.fused++;
+        r.changed = true;
+
+        fused->is_dead = true;
+    }
+    g.build_use_lists();
+    return r;
+}
+
 } // namespace mg

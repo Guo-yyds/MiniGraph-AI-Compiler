@@ -7,7 +7,7 @@
 namespace mg {
 
 enum class DType { F32 };
-enum class OpType { Input, Const, MatMul, AddBias, Relu, FusedMatMulAddBias };
+enum class OpType { Input, Const, MatMul, AddBias, Relu, FusedMatMulAddBias, FusedMatMulAddBiasRelu };
 
 struct TensorMeta {
     std::vector<int> shape;

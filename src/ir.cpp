@@ -93,6 +93,8 @@ OpType op_from_string(const std::string &s)
         return OpType::Relu;
     if (s == "FusedMatMulAddBias")
         return OpType::FusedMatMulAddBias;
+    if (s == "FusedMatMulAddBiasRelu")
+        return OpType::FusedMatMulAddBiasRelu;
     throw std::runtime_error("unknown op: " + s);
 }
 
@@ -111,6 +113,8 @@ std::string op_to_string(OpType op)
             return "Relu";
         case OpType::FusedMatMulAddBias:
             return "FusedMatMulAddBias";
+        case OpType::FusedMatMulAddBiasRelu:
+            return "FusedMatMulAddBiasRelu";
     }
     return "Unknown";
 }

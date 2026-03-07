@@ -1,0 +1,151 @@
+{
+  "name": "two_branch",
+  "inputs": [
+    "A",
+    "B1",
+    "bias1",
+    "B2",
+    "bias2"
+  ],
+  "outputs": [
+    "out1",
+    "out2"
+  ],
+  "nodes": [
+    {
+      "name": "A",
+      "op": "Input",
+      "inputs": [],
+      "attrs": {},
+      "shape": [
+        16,
+        32
+      ],
+      "dtype": "f32"
+    },
+    {
+      "name": "B1",
+      "op": "Input",
+      "inputs": [],
+      "attrs": {},
+      "shape": [
+        32,
+        64
+      ],
+      "dtype": "f32"
+    },
+    {
+      "name": "bias1",
+      "op": "Input",
+      "inputs": [],
+      "attrs": {},
+      "shape": [
+        64
+      ],
+      "dtype": "f32"
+    },
+    {
+      "name": "B2",
+      "op": "Input",
+      "inputs": [],
+      "attrs": {},
+      "shape": [
+        32,
+        64
+      ],
+      "dtype": "f32"
+    },
+    {
+      "name": "bias2",
+      "op": "Input",
+      "inputs": [],
+      "attrs": {},
+      "shape": [
+        64
+      ],
+      "dtype": "f32"
+    },
+    {
+      "name": "mm1",
+      "op": "MatMul",
+      "inputs": [
+        "A",
+        "B1"
+      ],
+      "attrs": {},
+      "shape": [
+        16,
+        64
+      ],
+      "dtype": "f32"
+    },
+    {
+      "name": "add1",
+      "op": "AddBias",
+      "inputs": [
+        "mm1",
+        "bias1"
+      ],
+      "attrs": {},
+      "shape": [
+        16,
+        64
+      ],
+      "dtype": "f32"
+    },
+    {
+      "name": "out1",
+      "op": "Relu",
+      "inputs": [
+        "add1"
+      ],
+      "attrs": {},
+      "shape": [
+        16,
+        64
+      ],
+      "dtype": "f32"
+    },
+    {
+      "name": "mm2",
+      "op": "MatMul",
+      "inputs": [
+        "A",
+        "B2"
+      ],
+      "attrs": {},
+      "shape": [
+        16,
+        64
+      ],
+      "dtype": "f32"
+    },
+    {
+      "name": "add2",
+      "op": "AddBias",
+      "inputs": [
+        "mm2",
+        "bias2"
+      ],
+      "attrs": {},
+      "shape": [
+        16,
+        64
+      ],
+      "dtype": "f32"
+    },
+    {
+      "name": "out2",
+      "op": "Relu",
+      "inputs": [
+        "add2"
+      ],
+      "attrs": {},
+      "shape": [
+        16,
+        64
+      ],
+      "dtype": "f32"
+    }
+  ]
+}

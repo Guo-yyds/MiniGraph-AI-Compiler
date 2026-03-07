@@ -87,6 +87,14 @@ static void fused_mm_addbias_f32(const Tensor &A, const Tensor &B, const Tensor 
     addbias_f32(tmp, bias, Y);
 }
 
+static void fused_matmul_addbias_relu_f32(const Tensor &A, const Tensor &B, const Tensor &bias, Tensor &Y)
+{
+    // Y = relu(matmul(A,B) + bias)
+    Tensor tmp;
+    fused_mm_addbias_f32(A, B, bias, tmp);
+    relu_f32(tmp, Y);
+}
+
 void Executor::eval_node(Node *n)
 {
     auto &T = ctx_.tensors;
@@ -124,6 +132,14 @@ void Executor::eval_node(Node *n)
         check(n->inputs.size() == 3, "FusedMatMulAddBias inputs !=3");
         Tensor out;
         fused_mm_addbias_f32(T[n->inputs[0]->name], T[n->inputs[1]->name], T[n->inputs[2]->name], out);
+        T[n->name] = std::move(out);
+        return;
+    }
+
+    if (n->op == OpType::FusedMatMulAddBiasRelu) {
+        check(n->inputs.size() == 3, "FusedMatMulAddBiasRelu inputs !=3");
+        Tensor out;
+        fused_matmul_addbias_relu_f32(T[n->inputs[0]->name], T[n->inputs[1]->name], T[n->inputs[2]->name], out);
         T[n->name] = std::move(out);
         return;
     }

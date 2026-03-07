@@ -1,0 +1,86 @@
+{
+  "name": "linear_relu",
+  "inputs": [
+    "A",
+    "B",
+    "bias"
+  ],
+  "outputs": [
+    "out"
+  ],
+  "nodes": [
+    {
+      "name": "A",
+      "op": "Input",
+      "inputs": [],
+      "attrs": {},
+      "shape": [
+        64,
+        128
+      ],
+      "dtype": "f32"
+    },
+    {
+      "name": "B",
+      "op": "Input",
+      "inputs": [],
+      "attrs": {},
+      "shape": [
+        128,
+        256
+      ],
+      "dtype": "f32"
+    },
+    {
+      "name": "bias",
+      "op": "Input",
+      "inputs": [],
+      "attrs": {},
+      "shape": [
+        256
+      ],
+      "dtype": "f32"
+    },
+    {
+      "name": "mm",
+      "op": "MatMul",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "attrs": {},
+      "shape": [
+        64,
+        256
+      ],
+      "dtype": "f32"
+    },
+    {
+      "name": "add",
+      "op": "AddBias",
+      "inputs": [
+        "mm",
+        "bias"
+      ],
+      "attrs": {},
+      "shape": [
+        64,
+        256
+      ],
+      "dtype": "f32"
+    },
+    {
+      "name": "out",
+      "op": "Relu",
+      "inputs": [
+        "add"
+      ],
+      "attrs": {},
+      "shape": [
+        64,
+        256
+      ],
+      "dtype": "f32"
+    }
+  ]
+}

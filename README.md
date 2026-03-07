@@ -10,3 +10,7 @@
 5. 生成 C++ Kernel
 6. Runtime 执行
 
+- 添加类型推导
+- 添加解释执行 vs 编译执行
+- 添加pass manager
+- 输入json 支持更复杂模型
